@@ -159,12 +159,45 @@ needs it):
 - **workflows/** — per-command playbooks (bootstrap · create · refactor · review · analyze · test · docs)
 - **checklists/done-criteria.md** — acceptance criteria that define "done"
 
+## BuddyX first: project rules
+
+A project install also tells the assistant to **use BuddyX by default** there. `init`
+and `update` write a short "BuddyX first" block into the project's instructions file:
+
+| Assistant | File |
+|---|---|
+| Claude Code | `CLAUDE.md` (or `.claude/CLAUDE.md` if that's the one you use) |
+| opencode, Codex, Factory Droid | `AGENTS.md` |
+| Gemini CLI | `GEMINI.md` |
+
+The block says: route any task that creates, changes, refactors, tests, documents or
+reviews code through `buddyx`; answer quick questions and one-line fixes directly; skip
+BuddyX when the user says "without buddyx". It sits between `<!-- buddyx:start -->` and
+`<!-- buddyx:end -->` markers. `update` refreshes only that block, `uninstall` removes
+it, and the rest of the file is never touched. Pass `--no-rules` to skip it. Cursor,
+Windsurf and Antigravity get no block, so invoke `/buddyx` there explicitly.
+
+**Stronger: `--enforce` (Claude Code only).** Adds a `UserPromptSubmit` hook to
+`.claude/settings.json` that repeats a one-line "use BuddyX" reminder on every prompt.
+Use it if Claude still skips BuddyX with the block alone. Your other settings and hooks
+are kept.
+
+```bash
+buddyx init --ai claude --enforce      # add the hook (works on an existing install too)
+buddyx init --ai claude --no-enforce   # remove it
+```
+
+Global (`--global`) installs get neither: BuddyX doesn't edit your personal `~/.claude` files.
+
 ## Update
 
 ```bash
 npm install -g buddyx@latest
-buddyx update --ai claude       # re-copy the latest bundled skill over an existing install
+buddyx update --ai claude       # re-copy the latest skill and refresh the rules block
 ```
+
+`update` keeps the enforce hook if you have it. Pass `--no-rules` to leave the
+instructions file alone.
 
 ## Uninstall
 
@@ -178,9 +211,9 @@ buddyx uninstall               # detect installs in the current project and conf
 
 | Command | Description |
 |---|---|
-| `buddyx init [--ai <type>] [--global] [--force] [--tiers [map]] [--parallel]` | Install the skill; `--tiers` / `--parallel` set the opencode tier map |
-| `buddyx update [--ai <type>] [--global]` | Re-copy the bundled skill over an existing install |
-| `buddyx uninstall [--ai <type>] [--global]` | Remove the skill |
+| `buddyx init [--ai <type>] [--global] [--force] [--tiers [map]] [--parallel] [--no-rules] [--[no-]enforce]` | Install the skill and the "BuddyX first" rules block; `--enforce` adds the Claude Code reminder hook; `--tiers` / `--parallel` set the opencode tier map |
+| `buddyx update [--ai <type>] [--global] [--no-rules] [--[no-]enforce]` | Re-copy the bundled skill and refresh the rules block |
+| `buddyx uninstall [--ai <type>] [--global]` | Remove the skill, its rules block and the enforce hook |
 | `buddyx versions` | Print the CLI version |
 
 ## Support

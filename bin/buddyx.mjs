@@ -33,6 +33,9 @@ program
     'opencode only: map model tiers to provider/model-ids. Bare flag prompts; or pass e.g. "light=ollama/qwen3:8b,standard=ollama/qwen3-coder:30b,deep=inherit". Default: every tier inherits',
   )
   .option('--parallel', 'opencode only: let BuddyX fan independent sub-agents out concurrently (default: sequential)')
+  .option('--no-rules', "don't add the \"BuddyX first\" block to CLAUDE.md / AGENTS.md / GEMINI.md")
+  .option('--enforce', 'Claude Code only: add a hook that reminds Claude to use BuddyX on every prompt')
+  .option('--no-enforce', 'remove that hook')
   .action((opts) => init(opts));
 
 program
@@ -47,6 +50,9 @@ program
   .description('Re-install the bundled skill over existing installs')
   .option('--ai <type>', aiHelp)
   .option('--global', 'target the home-dir (global) install')
+  .option('--no-rules', "don't add or refresh the \"BuddyX first\" rules block")
+  .option('--enforce', 'Claude Code only: add the every-prompt reminder hook')
+  .option('--no-enforce', 'remove that hook')
   .action((opts) => update(opts));
 
 program
