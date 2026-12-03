@@ -63,6 +63,10 @@ light → standard → deep. Automatic escalation **stops at deep** — it never
 Note the escalation in the report's **Agents used** line (`sonnet → opus`) so the user can
 raise the agent's default if it keeps happening. Never de-escalate a security review.
 
+**Stuck twice:** if the **same** failure comes back after a fix attempt (including the
+escalated retry), stop retrying and consult a read-only `opus` advisor with the full
+failure history. Rules in `delegation-protocol.md` § *Stuck twice*.
+
 ## Max tier (`fable`) — opt-in only
 
 Fable is the most capable model and costs roughly **2.5× Opus** per token; single

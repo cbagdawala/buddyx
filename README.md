@@ -117,6 +117,10 @@ PARSE → PLAN → ROUTE → DELEGATE → VERIFY → REPORT
   `fable` is opt-in only ("use fable" / "max mode") for problems opus can't crack.
   Agents carry a default `model:` in their frontmatter; BuddyX overrides it per call. This
   keeps sub-agents off the top model by default and stretches your usage limits.
+- **Stuck twice → advisor** — when the same failure comes back after a fix attempt, BuddyX
+  stops retrying and consults a read-only `opus` advisor with the full failure history
+  (both errors, what each attempt changed). The advice is applied at the normal tier; a
+  third identical failure goes to you instead of looping.
 - **Safety posture** — confirmation gates for destructive/outward-facing ops, least-privilege
   tools on created agents, faithful reporting.
 
@@ -145,7 +149,7 @@ PARSE → PLAN → ROUTE → DELEGATE → VERIFY → REPORT
 A thin `SKILL.md` router over an on-demand `references/` corpus (loaded only when the task
 needs it):
 
-- **delegation-protocol.md** — real sub-agent invocation, parallel vs sequential, recovery, degradation
+- **delegation-protocol.md** — real sub-agent invocation, parallel vs sequential, recovery, stuck-twice advisor, degradation
 - **routing.md** — capability index, task→agent matching, tie-breaks, fallback ladder
 - **agent-spec.md** — the frontmatter contract, `agent create` procedure, quality bar
 - **model-tiers.md** — haiku / sonnet / opus per step, opt-in fable, override precedence, escalation, per-harness support

@@ -114,6 +114,10 @@ For any `create`/`refactor` (or multi-agent) command:
   leave sub-agents on the top model by default.
   See `references/model-tiers.md`. (opencode: follow the user's tier map in
   `references/opencode.md` — inheriting one model is the default there.)
+- **Stuck twice → advisor** — when the same failure comes back after a fix attempt, don't
+  try a third time: consult a read-only `opus` advisor with the full failure history,
+  apply its advice, and hand it to the user if it fails again. See
+  `references/delegation-protocol.md` § *Stuck twice*.
 - **Verify before "done"** — route non-trivial output through a review/test gate.
 - **Report consistently** — always close with the standard result block.
 - **Ask when ambiguous** — a wrong assumption is more expensive than a question.

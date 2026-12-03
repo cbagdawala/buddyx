@@ -117,6 +117,10 @@ that already sits on the deep tier.
 On a local server, every model change costs a load. Don't propose a tier switch for a
 small step, and prefer routing a whole phase to agents on the same model.
 
+**Stuck twice** (same failure after a fix attempt, `delegation-protocol.md`): consult a
+read-only advisor on the deep tier if one is mapped, otherwise a read-only sub-agent
+on the inherited model, with the full failure history. No default changes needed.
+
 ## Fan-out
 
 - `parallel: false` (default) → run sub-agents **one at a time**, even when they're
